@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dice Towers</title>
+<meta name="description" content="Roll the dice. Build your towers. Save the kingdom. A painted tower defense game with 24 dice, 216 abilities, 7 maps, live 1v1 duels and co-op. Free to play.">
+<meta name="theme-color" content="#1a0d05">
+<meta property="og:title" content="Dice Towers">
+<meta property="og:description" content="Roll the dice. Build your towers. Save the kingdom.">
+<meta property="og:image" content="https://roeyokanin.github.io/dicetowers-site/assets/og.jpg">
+<meta property="og:url" content="https://roeyokanin.github.io/dicetowers-site/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/icon-64.png">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<link rel="preload" as="image" href="./assets/hero-1920.webp" imagesrcset="assets/hero-960.webp 960w, assets/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="font" type="font/ttf" href="./assets/fonts/LuckiestGuy-Regular.ttf" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+  <script type="module" crossorigin src="./assets/index-OLLY6BQM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CQzcpfy7.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="dice3d" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top" aria-label="Dice Towers, back to top"><img src="./assets/icon-64.png" alt="" width="36" height="36"><span>DICE TOWERS</span></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#how">How to play</a><a href="#dice">Dice</a><a href="#maps">Maps</a><a href="#together">Together</a>
+  </nav>
+  <a class="btn btn--sm" href="#play">Play</a>
+</header>
+
+<main>
+
+<!-- 1. HERO -->
+<section class="hero dice-stop" id="top" data-anchor="#a-hero" data-face="5" data-skin="ember" data-size="150" data-size-m="92" data-fx="petals" data-tint="#FFD64D">
+  <div class="hero-bg" aria-hidden="true">
+    <img id="heroImg" src="./assets/hero-1920.webp" srcset="assets/hero-960.webp 960w, assets/hero-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high">
+    <video id="heroVid" muted loop playsinline preload="none" poster="./assets/hero-1920.webp"></video>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <span class="anchor" id="a-hero"><img class="dice-flat" src="./assets/dice/ember_thumb.webp" alt=""></span>
+  <div class="hero-inner">
+    <h1 class="logo-wrap">
+      <img class="logo" src="./assets/logo.webp" srcset="assets/logo-560.webp 560w, assets/logo.webp 1024w" sizes="(max-width:700px) 86vw, 560px" alt="Dice Towers" width="1024" height="572">
+      <span class="logo-shine" aria-hidden="true"></span>
+    </h1>
+    <p class="tagline">Roll the dice. Build your towers.<br><b>Save the kingdom.</b></p>
+    <div class="cta-row">
+      <button class="btn" id="trailerBtn" type="button"><span class="tri" aria-hidden="true"></span>Watch the trailer</button>
+      <a class="btn btn--wood" href="#play">Google Play <small>Coming soon</small></a>
+    </div>
+    <p class="chip chip--soon"><b>The game is coming soon</b> · Free to play</p>
+  </div>
+  <a class="scroll-hint" href="#how"><span>Scroll to roll</span><i aria-hidden="true"></i></a>
+</section>
+
+<!-- 2. HOW TO PLAY: three beats on one pinned screen -->
+<section class="how" id="how" aria-label="How to play">
+  <div class="how-stops" aria-hidden="true">
+    <div class="dice-stop" data-anchor="#a-how" data-face="1" data-turns="2" data-skin="ember" data-size="290" data-size-m="150" data-fx="leaves" data-tint="#8EE05A" data-beat="0"></div>
+    <div class="dice-stop" data-anchor="#a-how" data-face="4" data-turns="2" data-skin="ember" data-size="290" data-size-m="150" data-fx="leaves" data-tint="#8EE05A" data-beat="1"></div>
+    <div class="dice-stop" data-anchor="#a-how" data-face="6" data-turns="2" data-skin="ember" data-size="310" data-size-m="160" data-fx="leaves" data-tint="#FFD64D" data-beat="2"></div>
+  </div>
+  <div class="how-stage">
+    <div class="how-bg" aria-hidden="true"><img src="./assets/maps/grove-1920.webp" srcset="assets/maps/grove-960.webp 960w, assets/maps/grove-1920.webp 1920w" sizes="100vw" alt="" loading="lazy"></div>
+    <div class="how-grid">
+      <div class="how-copy">
+        <p class="eyebrow">How to play</p>
+        <div class="beats">
+          <article class="beat is-on" data-beat="0"><h2 class="h-display">Roll</h2><p>Every tower rolls a real dice before each wave.</p></article>
+          <article class="beat" data-beat="1"><h2 class="h-display">Build</h2><p>The number is its power. Roll a 4 and the tower fires 4 shots.</p></article>
+          <article class="beat" data-beat="2"><h2 class="h-display">Defend</h2><p>Roll a 6 and the tower goes <b>SUPER</b>. Keep the monsters away from your castle.</p></article>
+        </div>
+        <ol class="beat-dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
+      </div>
+      <div class="how-dice">
+        <span class="anchor" id="a-how"><img class="dice-flat" src="./assets/dice/ember_thumb.webp" alt=""></span>
+        <div class="shots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="super-tag" aria-hidden="true">SUPER!</div>
+      </div>
+    </div>
+    <img class="how-aldo" src="./assets/aldo.webp" alt="Aldo the wizard points at the dice" loading="lazy" width="507" height="720">
+  </div>
+</section>
+
+<!-- 3. 24 DICE -->
+<section class="dice-sec dice-stop" id="dice" data-anchor="#a-dice" data-face="4" data-skin="frost" data-size="210" data-size-m="130" data-fx="motes" data-tint="#58C8FF">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow" data-rv="drop">Collect them all</p>
+      <h2 class="h-display" data-rv="drop" style="--i:1"><span class="count" data-count="24">24</span> dice</h2>
+      <p class="lead" data-rv="drop" style="--i:2">Fire, ice, lightning, a dragon, even time itself. Tap a dice to meet it.</p>
+    </header>
+    <div class="dice-grid">
+      <div class="showcase plank">
+        <div class="showcase-top">
+          <span class="anchor" id="a-dice"><img class="dice-flat" id="diceFlat" src="./assets/dice/frost_thumb.webp" alt=""></span>
+          <div class="showcase-name">
+            <span class="rarity" id="diceRarity">Common</span>
+            <h3 class="h-display h-sm" id="diceName">Frost</h3>
+          </div>
+        </div>
+        <p class="paths-title">3 paths. Pick one and make it yours.</p>
+        <div class="paths" id="dicePaths" aria-label="The three upgrade paths of this dice"></div>
+      </div>
+      <div class="wall" id="diceWall" role="group" aria-label="All 24 dice"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 216 ABILITIES -->
+<section class="abil dice-stop" id="abilities" data-anchor="#a-abil" data-face="2" data-skin="spark" data-size="110" data-size-m="78" data-fx="motes" data-tint="#BF6BFF">
+  <div class="wrap abil-head">
+    <h2 class="h-display"><span class="count" data-count="216">216</span> abilities</h2>
+    <span class="anchor" id="a-abil"><img class="dice-flat" src="./assets/dice/spark_thumb.webp" alt=""></span>
+    <p class="lead">Black holes. Krakens. A phoenix. Every dice grows its own way.</p>
+  </div>
+  <div class="marquees" id="marquees" aria-hidden="true"></div>
+</section>
+
+<!-- 5. 7 MAPS -->
+<section class="maps" id="maps" aria-label="The seven maps">
+  <div class="maps-stops" aria-hidden="true">
+    <div class="dice-stop" data-anchor="#a-maps" data-face="1" data-skin="thorn" data-size="130" data-size-m="82" data-fx="leaves" data-tint="#8EE05A" data-map="0"></div>
+    <div class="dice-stop" data-anchor="#a-maps" data-face="6" data-skin="frost" data-size="130" data-size-m="82" data-fx="snow" data-tint="#8FDCFF" data-map="1"></div>
+    <div class="dice-stop" data-anchor="#a-maps" data-face="3" data-skin="ember" data-size="130" data-size-m="82" data-fx="embers" data-tint="#FF7A1A" data-map="2"></div>
+    <div class="dice-stop" data-anchor="#a-maps" data-face="4" data-skin="gale" data-size="130" data-size-m="82" data-fx="sand" data-tint="#F2C879" data-map="3"></div>
+    <div class="dice-stop" data-anchor="#a-maps" data-face="5" data-skin="spark" data-size="130" data-size-m="82" data-fx="motes" data-tint="#5CC9DE" data-map="4"></div>
+    <div class="dice-stop" data-anchor="#a-maps" data-face="3" data-skin="venom" data-size="130" data-size-m="82" data-fx="dust" data-tint="#B98BFF" data-map="5"></div>
+    <div class="dice-stop" data-anchor="#a-maps" data-face="4" data-skin="king" data-size="130" data-size-m="82" data-fx="gold" data-tint="#FFD64D" data-map="6"></div>
+  </div>
+  <div class="maps-stage">
+    <header class="maps-head">
+      <h2 class="h-display h-md"><span class="count" data-count="7">7</span> painted maps</h2>
+      <span class="anchor" id="a-maps"><img class="dice-flat" src="./assets/dice/thorn_thumb.webp" alt=""></span>
+    </header>
+    <div class="maps-track" id="mapsTrack" tabindex="0" aria-label="Maps, swipe sideways">
+      <article class="map" data-id="grove"><img src="./assets/maps/grove-1920.webp" srcset="assets/maps/grove-960.webp 960w, assets/maps/grove-1920.webp 1920w" sizes="100vw" alt="Old Grove: a green board in a banana forest" loading="lazy"><div class="map-cap"><span>Map 1 / 7</span><h3>Old Grove</h3><p>A warm road through the banana trees.</p></div></article>
+      <article class="map" data-id="ice"><img src="./assets/maps/ice-1920.webp" srcset="assets/maps/ice-960.webp 960w, assets/maps/ice-1920.webp 1920w" sizes="100vw" alt="Frozen Lake: a snowy board on the ice" loading="lazy"><div class="map-cap"><span>Map 2 / 7</span><h3>Frozen Lake</h3><p>Deep snow, black ice and a shortcut.</p></div></article>
+      <article class="map" data-id="lava"><img src="./assets/maps/lava-1920.webp" srcset="assets/maps/lava-960.webp 960w, assets/maps/lava-1920.webp 1920w" sizes="100vw" alt="Lava Pit: a dark board over glowing lava" loading="lazy"><div class="map-cap"><span>Map 3 / 7</span><h3>Lava Pit</h3><p>Two roads cross in the fire.</p></div></article>
+      <article class="map" data-id="dunes"><img src="./assets/maps/dunes-1920.webp" srcset="assets/maps/dunes-960.webp 960w, assets/maps/dunes-1920.webp 1920w" sizes="100vw" alt="Broken Dice Dunes: a board in the desert" loading="lazy"><div class="map-cap"><span>Map 4 / 7</span><h3>Broken Dice Dunes</h3><p>A sandstorm moves the road.</p></div></article>
+      <article class="map" data-id="market"><img src="./assets/maps/market-1920.webp" srcset="assets/maps/market-960.webp 960w, assets/maps/market-1920.webp 1920w" sizes="100vw" alt="Drowned Market: bridges over dark water" loading="lazy"><div class="map-cap"><span>Map 5 / 7</span><h3>Drowned Market</h3><p>Three bridges under a thunderstorm.</p></div></article>
+      <article class="map" data-id="mine"><img src="./assets/maps/mine-1920.webp" srcset="assets/maps/mine-960.webp 960w, assets/maps/mine-1920.webp 1920w" sizes="100vw" alt="Curse Mine: a board deep in a purple mine" loading="lazy"><div class="map-cap"><span>Map 6 / 7</span><h3>Curse Mine</h3><p>Purple fog hides the way.</p></div></article>
+      <article class="map" data-id="throne"><img src="./assets/maps/throne-1920.webp" srcset="assets/maps/throne-960.webp 960w, assets/maps/throne-1920.webp 1920w" sizes="100vw" alt="Throne Road: a red carpet to the King's castle" loading="lazy"><div class="map-cap"><span>Map 7 / 7</span><h3>Throne Road</h3><p>The last parade to the King's castle.</p></div></article>
+    </div>
+    <ol class="map-dots" id="mapDots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+  </div>
+</section>
+
+<!-- 6. TOGETHER -->
+<section class="together dice-stop" id="together" data-anchor="#a-tog" data-face="5" data-skin="dragon" data-size="120" data-size-m="78" data-fx="embers" data-tint="#FF7A1A">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow" data-rv="drop">Online</p>
+      <h2 class="h-display" data-rv="drop" style="--i:1">Play together</h2>
+    </header>
+    <div class="duo">
+      <figure class="shot-card" data-rv="left"><img src="./assets/shots/duel.webp" alt="Live 1 vs 1 duel: your board next to your rival's board" loading="lazy" width="1280" height="720"><figcaption><b>Live 1v1 duels.</b> Same monsters, two castles. The first castle to fall loses.</figcaption></figure>
+      <span class="anchor" id="a-tog"><img class="dice-flat" src="./assets/dice/dragon_thumb.webp" alt=""></span>
+      <figure class="shot-card" data-rv="right"><img src="./assets/shots/coop.webp" alt="Co-op: two players defend one castle" loading="lazy" width="1280" height="720"><figcaption><b>Co-op with a friend.</b> Two players, one castle, endless waves.</figcaption></figure>
+    </div>
+    <div class="ranks plank">
+      <h3 class="h-display h-sm" data-rv="drop">10 ranks. Climb to Legend.</h3>
+      <ol class="rank-row" id="rankRow"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 7. THE LANDING -->
+<section class="final dice-stop" id="play" data-anchor="#a-final" data-face="6" data-turns="3" data-skin="king" data-size="220" data-size-m="150" data-fx="gold" data-tint="#FFD64D" data-flat="1">
+  <div class="final-bg" aria-hidden="true"><img src="./assets/maps/throne-wide-1920.webp" srcset="assets/maps/throne-wide-960.webp 960w, assets/maps/throne-wide-1920.webp 1920w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="wrap final-inner">
+    <h2 class="h-display">Roll a 6. Go super.</h2>
+    <div class="landing">
+      <div class="rays" aria-hidden="true"></div>
+      <span class="anchor" id="a-final"><img class="dice-flat" src="./assets/dice/king_thumb.webp" alt=""></span>
+      <div class="super-stamp" aria-hidden="true">SUPER!</div>
+    </div>
+    <p class="soon-big h-display">The game is coming soon</p>
+    <div class="cta-row">
+      <span class="btn is-soon" role="link" aria-disabled="true">Google Play <small>Coming soon</small></span>
+      <span class="btn btn--wood is-soon" role="link" aria-disabled="true">Discord <small>Coming soon</small></span>
+    </div>
+    <p class="chip">Free to play · Android first</p>
+  </div>
+</section>
+
+<section class="studio">
+  <div class="wrap studio-inner">
+    <img src="./assets/oms.webp" alt="OMS Studios" loading="lazy" width="640" height="360" data-rv="settle">
+    <div data-rv="settle" style="--i:1">
+      <h2 class="h-display h-sm">One Man Show</h2>
+      <p>Dice Towers is made by OMS Studios. One developer, a pile of dice, and a kingdom to save.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 OMS Studios</span>
+    <nav aria-label="Legal">
+      <a href="https://roeyokanin.github.io/dicetowers-legal/privacy.html">Privacy</a>
+      <a href="https://roeyokanin.github.io/dicetowers-legal/terms.html">Terms</a>
+      <a href="https://roeyokanin.github.io/dicetowers-legal/privacy.html#delete-data">Delete my data</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="trailer" id="trailer" aria-label="Dice Towers trailer">
+  <button class="trailer-close" id="trailerClose" type="button" aria-label="Close the trailer">×</button>
+  <video id="trailerVid" controls playsinline preload="none" poster="./assets/trailer-poster.webp"></video>
+</dialog>
+
+</body>
+</html>
