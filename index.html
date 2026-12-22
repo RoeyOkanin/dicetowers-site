@@ -16,10 +16,29 @@
 <link rel="apple-touch-icon" href="./assets/icon-192.png">
 <link rel="preload" as="image" href="./assets/hero-1920.webp" imagesrcset="assets/hero-720.webp 720w, assets/hero-960.webp 960w, assets/hero-1920.webp 1920w" imagesizes="(max-width:700px) 60vw, 100vw" fetchpriority="high">
 <link rel="preload" as="font" type="font/ttf" href="./assets/fonts/LuckiestGuy-Regular.ttf" crossorigin>
-<script>document.documentElement.classList.add('js')</script>
+<script>
+// Loading guard: if the page's code or style file does not arrive (weak signal), ask for it again twice.
+// Still nothing: drop the "js" class, so every text and picture shows, just without the motion.
+(function (h) {
+  h.classList.add('js');
+  var tries = 0;
+  function plain() { if (!window.__dtUp) { h.classList.remove('js'); h.classList.add('no3d', 'plain'); } }
+  addEventListener('error', function (e) {
+    var t = e.target, css = t && t.tagName === 'LINK' && t.rel === 'stylesheet';
+    if (!css && !(t && t.tagName === 'SCRIPT' && t.type === 'module')) return;
+    if (css ? t.dataset.again : ++tries > 2) return css || plain();
+    setTimeout(function () {
+      var n = document.createElement(css ? 'link' : 'script'), u = (css ? t.href : t.src).split('?')[0] + '?r=' + (tries || 1);
+      if (css) { n.rel = 'stylesheet'; n.dataset.again = 1; n.href = u; n.onload = function () { dispatchEvent(new Event('resize')); }; } else { n.type = 'module'; n.src = u; }
+      document.head.appendChild(n);
+    }, css ? 800 : tries * 1500);
+  }, true);
+  setTimeout(plain, 15000);
+})(document.documentElement)
+</script>
   <style>#play .cta-row{opacity:1!important;pointer-events:auto!important;transform:none!important}</style>
-  <script type="module" crossorigin src="./assets/index-C0xwYLWD.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BoS9E5Vs.css">
+  <script type="module" crossorigin src="./assets/index-CllTXhtV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C-o9VMTq.css">
 </head>
 <body>
 
@@ -40,14 +59,14 @@
 <!-- 1. HERO -->
 <section class="hero dice-stop" id="top" data-anchor="#a-hero" data-face="5" data-skin="ember" data-size="150" data-size-m="92" data-fx="petals" data-tint="#FFD64D">
   <div class="hero-bg" aria-hidden="true">
-    <img id="heroImg" src="./assets/hero-1920.webp" srcset="assets/hero-720.webp 720w, assets/hero-960.webp 960w, assets/hero-1920.webp 1920w" sizes="(max-width:700px) 60vw, 100vw" alt="" width="1920" height="1080" fetchpriority="high">
+    <img id="heroImg" onload="this.classList.add('ok')" onerror="this.classList.add('ok')" src="./assets/hero-1920.webp" srcset="assets/hero-720.webp 720w, assets/hero-960.webp 960w, assets/hero-1920.webp 1920w" sizes="(max-width:700px) 60vw, 100vw" alt="" width="1920" height="1080" fetchpriority="high">
     <video id="heroVid" muted loop playsinline preload="none"></video>
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <span class="anchor" id="a-hero"><img loading="lazy" class="dice-flat" src="./assets/dice/ember_thumb.webp" alt=""></span>
   <div class="hero-inner">
     <h1 class="logo-wrap">
-      <img class="logo" src="./assets/logo.webp" srcset="assets/logo-560.webp 560w, assets/logo.webp 1024w" sizes="(max-width:700px) 45vw, 560px" alt="Dice Towers" width="1024" height="572">
+      <img class="logo" onload="this.classList.add('ok')" onerror="this.classList.add('ok')" src="./assets/logo.webp" srcset="assets/logo-560.webp 560w, assets/logo.webp 1024w" sizes="(max-width:700px) 45vw, 560px" alt="Dice Towers" width="1024" height="572">
       <span class="logo-shine" aria-hidden="true"></span>
     </h1>
     <p class="tagline">Roll the dice. Build your towers.<br><b>Save the kingdom.</b></p>
@@ -223,6 +242,6 @@
   <button class="trailer-close" id="trailerClose" type="button" aria-label="Close the trailer">×</button>
   <video id="trailerVid" controls playsinline preload="none" data-poster="/assets/trailer-poster.webp"></video>
 </dialog>
-
+
 </body>
 </html>
