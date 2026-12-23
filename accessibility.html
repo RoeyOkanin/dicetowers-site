@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility statement | Dice Towers</title>
+<meta name="description" content="How accessible the Dice Towers website is, what does not work well yet, and how to tell us about a problem.">
+<meta name="theme-color" content="#1a0d05">
+<link rel="alternate" hreflang="he" href="https://roeyokanin.github.io/dicetowers-site/accessibility-he.html">
+<link rel="icon" href="./assets/icon-64.png">
+<script>
+// The visitor's accessibility settings (kept only on this device, see src/a11y.js) are put on <html> before the first paint, so nothing jumps.
+(function (h) {
+  var s = {}; try { s = JSON.parse(localStorage.getItem('dt-a11y') || '{}') || {}; } catch (e) {}
+  if (s.size > 1) h.style.setProperty('--ts', s.size);
+  ['space', 'font', 'color', 'guide', 'motion', 'align', 'links', 'heads', 'focus', 'cursor'].forEach(function (k) { if (s[k]) h.setAttribute('data-a-' + k, s[k]); });
+  if (s.motion === 'off' || (s.motion !== 'on' && matchMedia('(prefers-reduced-motion: reduce)').matches)) h.classList.add('calm', 'no3d');
+})(document.documentElement);
+</script>
+  <script type="module" crossorigin src="./assets/a11y-aUsgAS2v.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/a11y-XFJJgzZ5.css">
+  <link rel="stylesheet" crossorigin href="./assets/statement-COf8h7k0.css">
+</head>
+<body class="st">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="nav is-solid">
+  <a class="nav-brand" href="./index.html" aria-label="Dice Towers, home page"><img src="./assets/icon-64.png" alt="" width="40" height="40"><span dir="ltr">Dice Towers</span></a>
+  <div class="nav-tools">
+    <button class="tool tool--a11y" id="a11yBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.1" r="2.4"/><path d="M20.6 7.3a1.2 1.2 0 0 0-1.5-.8c-2.200.7-4.700 1.100-7.100 1.100s-4.900-.4-7.100-1.100a1.200 1.200 0 0 0-.7 2.300c1.700.5 3.500.9 5.300 1.100v3.500l-1.900 6.700a1.250 1.250 0 0 0 2.400.700L11.600 15h.8l1.600 5.800a1.250 1.250 0 0 0 2.400-.700l-1.900-6.700V9.900c1.800-.2 3.600-.6 5.300-1.100.6-.2 1-.9.800-1.500z"/></svg><span class="tool-tip">Accessibility</span></button>
+  </div>
+  <a class="btn btn--sm" href="./index.html">Back to the game</a>
+</header>
+<main id="main" tabindex="-1">
+  <article class="st-page">
+    <p class="st-lang"><a href="./accessibility-he.html" lang="he" hreflang="he" dir="rtl">הצהרת נגישות בעברית</a></p>
+    <h1 id="top-h">Accessibility statement</h1>
+    <p class="st-lead">Dice Towers is for everyone. This page says what we did so that people with disabilities can use this website, what is not good enough yet, and how to tell us about a problem.</p>
+    <p>Last update: <time datetime="2026-12-23">23 December 2026</time></p>
+
+    <h2 id="level">How accessible is the site?</h2>
+    <p>We built the site by the <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.2<svg class="i-out" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> (opens in a new tab)</span></a>, level AA, and by Israeli Standard 5568 part 1 (September 2023), level AA.</p>
+    <p><strong>Status: partly conformant.</strong> By our own check on 23 December 2026, the pages listed here meet level AA, apart from the gaps written below. A licensed accessibility consultant has not checked or approved the site yet.</p>
+
+    <h2 id="pages">What this statement covers</h2>
+    <ul>
+      <li>The home page of the Dice Towers website.</li>
+      <li>This statement, in English and in Hebrew.</li>
+    </ul>
+    <p>It does not cover the game app, the pages Privacy and Terms, or services of other companies, such as TikTok.</p>
+
+    <h2 id="done">What we did</h2>
+    <ul>
+      <li><strong>Keyboard.</strong> Every button and link works with the keyboard alone. The place you are at is always marked. The first press on Tab offers a link that skips to the content.</li>
+      <li><strong>Screen readers.</strong> Titles, page areas, buttons and meaningful pictures have names. Pure decoration is hidden from the reader.</li>
+      <li><strong>Reading.</strong> Strong contrast between text and background. Text can grow to 200%, and the page can be zoomed to 400% with no sideways scrolling.</li>
+      <li><strong>Motion.</strong> The pause button in the top bar of the home page stops all motion. If your device asks for reduced motion, the site is calm from the start.</li>
+      <li><strong>Trailer.</strong> It plays only when you ask for it. It has captions, a spoken description, and the same scenes in words. We softened its fast flashes of light.</li>
+      <li><strong>Touch.</strong> Big buttons with space between them. Nothing needs a drag or a swipe.</li>
+    </ul>
+
+    <h2 id="button">The accessibility button</h2>
+    <p>The blue button with the figure is in the top bar of every page. It opens a panel where you can change the text size, spacing, font and colors, stop all motion, mark links and titles, make the focus frame stronger, get a large mouse cursor or a reading line, and hear texts read aloud with a voice of your own device.</p>
+    <p>Your choices are kept only in this browser, on your device. Nothing is sent to us or to anyone else. &ldquo;Reset everything&rdquo; clears them.</p>
+    <p>The button is an extra. The site is built to work without it, and it does not replace a screen reader or the settings of your device.</p>
+
+    <h2 id="keys">With the keyboard</h2>
+    <ul>
+      <li><kbd>Tab</kbd> and <kbd>Shift</kbd> + <kbd>Tab</kbd>: the next and the previous button or link.</li>
+      <li><kbd>Enter</kbd> or <kbd>Space</kbd>: press.</li>
+      <li><kbd>Arrow keys</kbd>: move between the 24 dice, and between the choices in the panel.</li>
+      <li><kbd>Esc</kbd>: close the panel or the trailer.</li>
+    </ul>
+
+    <h2 id="gaps">What is not good enough yet</h2>
+    <ul>
+      <li>We checked the site with automatic tools and by hand with the keyboard. People who use a screen reader every day have not tested it yet.</li>
+      <li>The pages <a href="https://roeyokanin.github.io/dicetowers-legal/privacy.html">Privacy</a> and <a href="https://roeyokanin.github.io/dicetowers-legal/terms.html">Terms</a> are at another address, and some of the fixes are still missing there.</li>
+      <li>The button to our page on TikTok opens the site of another company. We cannot change that site.</li>
+      <li>The home page is in English only. The accessibility panel and this statement are also in Hebrew.</li>
+      <li>Read aloud works only when your device has a voice for the language of the page.</li>
+      <li>We measured the flashes in the trailer with our own tool, by the WCAG definition, and not with a certified tool.</li>
+      <li>The game app has not been checked for accessibility yet.</li>
+    </ul>
+
+    <h2 id="contact">Found a problem? Tell us</h2>
+    <p class="st-contact">Write to OMS Studios: <a href="mailto:omsstudios.games@gmail.com?subject=Accessibility%20of%20the%20Dice%20Towers%20site">omsstudios.games@gmail.com</a></p>
+    <p>Please write which page it was, what you tried to do, what went wrong, and which device, browser or aid you use. That helps us find it fast.</p>
+    <p>We read every message. Israeli regulations ask us to fix a real problem within a reasonable time, 60 days at most, and we try to be much faster.</p>
+
+    <h2 id="tech">How it is built and how we tested</h2>
+    <p>The site relies on HTML, CSS, JavaScript, WAI-ARIA, SVG pictures, and MP4 video with WebVTT text tracks.</p>
+    <p>We tested in Google Chrome on Windows, in phone, tablet and computer sizes, with the automatic tools axe and Lighthouse, by keyboard, and with our own measurements of contrast, zoom, text spacing and flashing light. Automatic tools find only part of the problems, so a good score is not a proof.</p>
+  </article>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span dir="ltr">© 2026 OMS Studios</span>
+    <nav aria-label="Legal">
+      <a href="./index.html">Home</a>
+      <a href="./accessibility.html" aria-current="page">Accessibility</a>
+      <a href="./accessibility-he.html" lang="he" hreflang="he" dir="rtl">הצהרת נגישות</a>
+      <a href="https://roeyokanin.github.io/dicetowers-legal/privacy.html">Privacy</a>
+      <a href="https://roeyokanin.github.io/dicetowers-legal/terms.html">Terms</a>
+      <a href="https://roeyokanin.github.io/dicetowers-legal/privacy.html#delete-data">Delete my data</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

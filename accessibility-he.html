@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הצהרת נגישות | Dice Towers</title>
+<meta name="description" content="עד כמה האתר של Dice Towers נגיש, מה עדיין לא עובד מספיק טוב, ואיך מדווחים לנו על בעיה.">
+<meta name="theme-color" content="#1a0d05">
+<link rel="alternate" hreflang="en" href="https://roeyokanin.github.io/dicetowers-site/accessibility.html">
+<link rel="icon" href="./assets/icon-64.png">
+<script>
+// The visitor's accessibility settings (kept only on this device, see src/a11y.js) are put on <html> before the first paint, so nothing jumps.
+(function (h) {
+  var s = {}; try { s = JSON.parse(localStorage.getItem('dt-a11y') || '{}') || {}; } catch (e) {}
+  if (s.size > 1) h.style.setProperty('--ts', s.size);
+  ['space', 'font', 'color', 'guide', 'motion', 'align', 'links', 'heads', 'focus', 'cursor'].forEach(function (k) { if (s[k]) h.setAttribute('data-a-' + k, s[k]); });
+  if (s.motion === 'off' || (s.motion !== 'on' && matchMedia('(prefers-reduced-motion: reduce)').matches)) h.classList.add('calm', 'no3d');
+})(document.documentElement);
+</script>
+  <script type="module" crossorigin src="./assets/a11y-aUsgAS2v.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/a11y-XFJJgzZ5.css">
+  <link rel="stylesheet" crossorigin href="./assets/statement-COf8h7k0.css">
+</head>
+<body class="st">
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="nav is-solid">
+  <a class="nav-brand" href="./index.html" aria-label="Dice Towers, דף הבית"><img src="./assets/icon-64.png" alt="" width="40" height="40"><span dir="ltr">Dice Towers</span></a>
+  <div class="nav-tools">
+    <button class="tool tool--a11y" id="a11yBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.1" r="2.4"/><path d="M20.6 7.3a1.2 1.2 0 0 0-1.5-.8c-2.200.7-4.700 1.100-7.100 1.100s-4.900-.4-7.100-1.100a1.200 1.200 0 0 0-.7 2.300c1.700.5 3.500.9 5.300 1.100v3.500l-1.900 6.700a1.250 1.250 0 0 0 2.400.700L11.600 15h.8l1.600 5.800a1.250 1.250 0 0 0 2.400-.700l-1.900-6.700V9.900c1.800-.2 3.600-.6 5.300-1.100.6-.2 1-.9.800-1.500z"/></svg><span class="tool-tip">נגישות</span></button>
+  </div>
+  <a class="btn btn--sm" href="./index.html">חזרה למשחק</a>
+</header>
+<main id="main" tabindex="-1">
+  <article class="st-page">
+    <p class="st-lang"><a href="./accessibility.html" lang="en" hreflang="en" dir="ltr">Accessibility statement in English</a></p>
+    <h1 id="top-h">הצהרת נגישות</h1>
+    <p class="st-lead">המשחק Dice Towers הוא לכולם. כאן כתוב מה עשינו כדי שאנשים עם מוגבלות יוכלו להשתמש באתר, מה עדיין לא מספיק טוב, ואיך מדווחים לנו על בעיה.</p>
+    <p>עדכון אחרון: <time datetime="2026-12-23">23 בדצמבר 2026</time></p>
+
+    <h2 id="level">עד כמה האתר נגיש?</h2>
+    <p>בנינו את האתר לפי <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">הנחיות הנגישות הבין־לאומיות WCAG 2.2<svg class="i-out" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> (נפתח בלשונית חדשה)</span></a> ברמה AA, ולפי התקן הישראלי ת״י 5568 חלק 1 (ספטמבר 2023) ברמה AA.</p>
+    <p><strong>המצב: עומד בתקן באופן חלקי.</strong> לפי בדיקה שעשינו בעצמנו ב־23 בדצמבר 2026, הדפים שרשומים כאן עומדים ברמה AA, חוץ מהפערים שכתובים בהמשך. מורשה לנגישות השירות עדיין לא בדק ולא אישר את האתר.</p>
+
+    <h2 id="pages">על אילו דפים מדובר</h2>
+    <ul>
+      <li>דף הבית של אתר Dice Towers.</li>
+      <li>ההצהרה הזאת, בעברית ובאנגלית.</li>
+    </ul>
+    <p>ההצהרה לא עוסקת באפליקציה של המשחק, בדפי הפרטיות ותנאי השימוש, ובשירותים של חברות אחרות כמו TikTok.</p>
+
+    <h2 id="done">מה עשינו</h2>
+    <ul>
+      <li><strong>מקלדת.</strong> כל כפתור וקישור עובד עם מקלדת בלבד. תמיד רואים איפה נמצאים. הלחיצה הראשונה על Tab מציעה קישור שמדלג ישר לתוכן.</li>
+      <li><strong>קוראי מסך.</strong> לכותרות, לאזורי הדף, לכפתורים ולתמונות שיש להן משמעות יש שמות. קישוטים מוסתרים מקורא המסך.</li>
+      <li><strong>קריאה.</strong> ניגודיות חזקה בין הטקסט לרקע. אפשר להגדיל את הטקסט עד 200% ולהגדיל את הדף עד 400% בלי לגלול לצדדים.</li>
+      <li><strong>תנועה.</strong> כפתור העצירה בסרגל העליון של דף הבית עוצר את כל התנועה. אם המכשיר מבקש פחות תנועה, האתר רגוע כבר מההתחלה.</li>
+      <li><strong>הטריילר.</strong> הוא מתנגן רק כשמבקשים. יש בו כתוביות, תיאור קולי של מה שרואים, ואותן סצנות גם במילים. ריככנו את הבזקי האור המהירים.</li>
+      <li><strong>מגע.</strong> כפתורים גדולים עם רווח ביניהם. שום דבר לא דורש גרירה או החלקה.</li>
+    </ul>
+
+    <h2 id="button">כפתור הנגישות</h2>
+    <p>הכפתור הכחול עם הדמות נמצא בסרגל העליון בכל דף. הוא פותח חלון שבו משנים את גודל הטקסט, הריווח, הגופן והצבעים, עוצרים את כל התנועה, מדגישים קישורים וכותרות, מחזקים את מסגרת הפוקוס, מגדילים את סמן העכבר, מוסיפים קו קריאה, ושומעים הקראה בקול שמותקן במכשיר.</p>
+    <p>הבחירות נשמרות רק בדפדפן הזה, במכשיר שלך. שום דבר לא נשלח אלינו או למישהו אחר. ״איפוס הכול״ מוחק אותן.</p>
+    <p>הכפתור הוא תוספת. האתר בנוי לעבוד גם בלעדיו, והוא לא מחליף קורא מסך או את ההגדרות של המכשיר.</p>
+
+    <h2 id="keys">עם המקלדת</h2>
+    <ul>
+      <li><kbd>Tab</kbd> וגם <kbd>Shift</kbd> עם <kbd>Tab</kbd>: לכפתור או לקישור הבא והקודם.</li>
+      <li><kbd>Enter</kbd> או רווח: לחיצה.</li>
+      <li>מקשי החצים: מעבר בין 24 הקוביות, ובין האפשרויות בחלון הנגישות.</li>
+      <li><kbd>Esc</kbd>: סגירת חלון הנגישות או הטריילר.</li>
+    </ul>
+
+    <h2 id="gaps">מה עדיין לא מספיק טוב</h2>
+    <ul>
+      <li>בדקנו את האתר עם כלים אוטומטיים ובעצמנו עם מקלדת. אנשים שמשתמשים בקורא מסך ביום־יום עדיין לא בדקו אותו.</li>
+      <li>דפי <a href="https://roeyokanin.github.io/dicetowers-legal/privacy.html" hreflang="en">הפרטיות</a> ו<a href="https://roeyokanin.github.io/dicetowers-legal/terms.html" hreflang="en">תנאי השימוש</a> נמצאים בכתובת אחרת, ועדיין חסר בהם חלק מהתיקונים.</li>
+      <li>הכפתור לעמוד שלנו ב־TikTok פותח אתר של חברה אחרת. אין לנו אפשרות לשנות את האתר הזה.</li>
+      <li>דף הבית כתוב רק באנגלית. חלון הנגישות וההצהרה הזאת קיימים גם בעברית.</li>
+      <li>ההקראה עובדת רק אם במכשיר מותקן קול בשפה של הדף.</li>
+      <li>את ההבזקים בטריילר מדדנו בכלי שלנו, לפי ההגדרה של WCAG, ולא בכלי מוסמך.</li>
+      <li>הנגישות של אפליקציית המשחק עדיין לא נבדקה.</li>
+    </ul>
+
+    <h2 id="contact">מצאתם בעיה? ספרו לנו</h2>
+    <p class="st-contact">כתבו לנו, OMS Studios: <a href="mailto:omsstudios.games@gmail.com?subject=Accessibility%20of%20the%20Dice%20Towers%20site"><bdi dir="ltr">omsstudios.games@gmail.com</bdi></a></p>
+    <p>כדאי לכתוב באיזה דף זה קרה, מה ניסיתם לעשות, מה לא עבד, ובאיזה מכשיר, דפדפן או עזר נגישות אתם משתמשים. זה עוזר לנו למצוא את הבעיה מהר.</p>
+    <p>אנחנו קוראים כל פנייה. לפי התקנות בישראל צריך לתקן בעיה אמיתית בתוך זמן סביר, ולכל היותר בתוך 60 יום, ואנחנו משתדלים לעשות את זה הרבה יותר מהר.</p>
+
+    <h2 id="tech">איך האתר בנוי ואיך בדקנו</h2>
+    <p>האתר מבוסס על HTML,‏ CSS,‏ JavaScript,‏ WAI-ARIA, תמונות SVG וסרטוני MP4 עם קובצי טקסט מסוג WebVTT.</p>
+    <p>בדקנו בדפדפן Google Chrome במערכת Windows, בגדלים של טלפון, טאבלט ומחשב, עם הכלים האוטומטיים axe ו־Lighthouse, עם מקלדת, ובמדידות שלנו של ניגודיות, הגדלה, ריווח טקסט והבזקי אור. כלים אוטומטיים מוצאים רק חלק מהבעיות, ולכן ציון טוב הוא לא הוכחה.</p>
+  </article>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span dir="ltr">© 2026 OMS Studios</span>
+    <nav aria-label="מידע משפטי">
+      <a href="./index.html" hreflang="en">דף הבית</a>
+      <a href="./accessibility.html" lang="en" hreflang="en" dir="ltr">Accessibility</a>
+      <a href="./accessibility-he.html" aria-current="page">הצהרת נגישות</a>
+      <a href="https://roeyokanin.github.io/dicetowers-legal/privacy.html" hreflang="en">פרטיות</a>
+      <a href="https://roeyokanin.github.io/dicetowers-legal/terms.html" hreflang="en">תנאי שימוש</a>
+      <a href="https://roeyokanin.github.io/dicetowers-legal/privacy.html#delete-data" hreflang="en">מחיקת הנתונים שלי</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
